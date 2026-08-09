@@ -48,7 +48,7 @@ https://dsa-ai-instructor-nine.vercel.app
 
 > Save your first screenshot as `screenshots/home.png`
 
-![Home Page](screenshots/home.png)
+![Home Page](screenshots/home.png.png)
 
 ---
 
@@ -56,7 +56,7 @@ https://dsa-ai-instructor-nine.vercel.app
 
 > Save your second screenshot as `screenshots/response.png`
 
-![AI Response](C:\Users\shris\OneDrive\Pictures\Screenshots\screenshots)
+![AI Response](screenshots/response.png.png)
 
 ---
 
