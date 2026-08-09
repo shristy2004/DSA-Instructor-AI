@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Instructor AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-pVI8+6vBE4UJf6E0YKhWS5oS9wmtI6XuZpS3ySRVazkQbgFdDqdD1Z4BBgI7Cwg8RI0rjV2hRJ0McakSmTYtjg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --bg: #090b14;
+            --panel: #111827;
+            --panel-soft: #141b2e;
+            --border: #1f2937;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --primary: #7c3aed;
+            --primary-soft: #5b21b6;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --shadow: 0 24px 80px rgba(10, 18, 42, 0.36);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.18), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.14), transparent 22%),
+                var(--bg);
+        }
+
+        .sidebar {
+            width: 280px;
+            position: fixed;
+            inset: 0 auto 0 0;
+            padding: 32px 24px;
+            background: rgba(12, 17, 32, 0.95);
+            border-right: 1px solid rgba(148, 163, 184, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(124, 58, 237, 0.14);
+            color: var(--text);
+        }
+
+        .nav-item i {
+            width: 22px;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: auto;
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .main {
+            margin-left: 280px;
+            padding: 32px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 2.75rem;
+            letter-spacing: -0.04em;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            max-width: 720px;
+            line-height: 1.75;
+            margin-top: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+        }
+
+        .card {
+            background: rgba(17, 24, 39, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.08);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 26px 28px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .card-body {
+            padding: 28px;
+        }
+
+        .instruction-box {
+            background: rgba(124, 58, 237, 0.08);
+            border: 1px solid rgba(124, 58, 237, 0.18);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 24px;
+            color: var(--muted);
+        }
+
+        .instruction-box strong {
+            color: var(--text);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 190px;
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--text);
+            padding: 20px;
+            font-size: 1rem;
+            line-height: 1.75;
+            font-family: 'Inter', sans-serif;
+        }
+
+        textarea::placeholder {
+            color: rgba(148, 163, 184, 0.8);
+        }
+
+        .button-row {
+            margin-top: 18px;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: white;
+            font-size: 1rem;
+            padding: 16px 22px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px rgba(124, 58, 237, 0.22);
+        }
+
+        .output-area {
+            min-height: 420px;
+            background: rgba(15, 23, 42, 0.98);
+            border-radius: 22px;
+            border: 1px solid rgba(148, 163, 184, 0.08);
+            padding: 26px;
+            color: var(--text);
+            overflow-y: auto;
+            white-space: pre-wrap;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .status {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .status.error {
+            color: var(--danger);
+        }
+
+        .status.success {
+            color: var(--success);
+        }
+
+        pre,
+        code {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 14px;
+            padding: 14px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            color: #e0e7ff;
+        }
+
+        @media (max-width: 1100px) {
+            .main {
+                margin-left: 0;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 0 16px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">AI</div>
+            <div>
+                <div class="logo-text">Code Mentor AI</div>
+                <div style="font-size: 0.88rem; color: var(--muted); margin-top: 4px;">DSA Instructor</div>
+            </div>
+        </div>
+
+        <a class="nav-item active" href="#"><i class="fas fa-home"></i> Dashboard</a>
+        <a class="nav-item" href="#"><i class="fas fa-history"></i> History</a>
+        <a class="nav-item" href="#"><i class="fas fa-book"></i> Tutorials</a>
+        <a class="nav-item" href="#"><i class="fas fa-code"></i> Playground</a>
+        <a class="nav-item" href="#"><i class="fas fa-cog"></i> Settings</a>
+
+        <div class="footer">
+            Code Mentor AI v2.0<br>
+            Powered by Gemini API
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1>DSA Instructor AI</h1>
+                <p class="subtitle">Ask any data structures or algorithms question and get a detailed instructor-style
+                    answer with examples.</p>
+            </div>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <div class="card-header">
+                    <h2>Ask a Question</h2>
+                </div>
+                <div class="card-body">
+                    <div class="instruction-box">
+                        <strong>Tip:</strong> Ask about algorithms, data structures, or efficient code techniques.
+                        Example: "Explain merge sort with JavaScript code."
+                    </div>
+                    <label for="questionInput">Your DSA Question</label>
+                    <textarea id="questionInput"
+                        placeholder="e.g. Explain how merge sort works in JavaScript."></textarea>
+                    <div class="button-row">
+                        <button id="askButton">Ask Coding Instructor</button>
+                    </div>
+                    <div class="status" id="statusText">Ready to answer your DSA question.</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>Instructor Response</h2>
+                </div>
+                <div class="card-body">
+                    <div class="output-area" id="outputArea">Ask a DSA question to see the instructor's answer here.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const questionInput = document.getElementById('questionInput');
+        const askButton = document.getElementById('askButton');
+        const outputArea = document.getElementById('outputArea');
+        const statusText = document.getElementById('statusText');
+
+        const SYSTEM_PROMPT = "You are a Data Structures and Algorithms instructor. Answer only coding-related DSA questions. Explain clearly and include example code when helpful.";
+        const API_ENDPOINT = 'http://localhost:5501/generateContent';
+
+        function formatResponse(text) {
+            return text.replace(/(```[\s\S]*?```)|(`[^`]+`)/g, match => {
+                if (match.startsWith('```')) {
+                    return `<pre><code>${match.slice(3, -3).trim()}</code></pre>`;
+                }
+                return `<code>${match.slice(1, -1)}</code>`;
+            });
+        }
+
+        askButton.addEventListener('click', async () => {
+            const question = questionInput.value.trim();
+            if (!question) {
+                statusText.textContent = 'Please enter a DSA question first.';
+                statusText.className = 'status error';
+                return;
+            }
+
+            askButton.disabled = true;
+            statusText.textContent = 'Sending question to the instructor...';
+            statusText.className = 'status';
+            outputArea.textContent = '';
+
+            const requestBody = {
+                contents: [
+                    { role: 'user', parts: [{ text: question }] }
+                ],
+                systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] }
+            };
+
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => null);
+                    const message = errorData?.error?.message || `${response.status} ${response.statusText}`;
+                    throw new Error(message);
+                }
+
+                const data = await response.json();
+                const answerText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!answerText) throw new Error('No answer returned from the AI.');
+
+                outputArea.innerHTML = formatResponse(answerText);
+                statusText.textContent = 'Answer received.';
+                statusText.className = 'status success';
+            } catch (err) {
+                outputArea.textContent = `Error: ${err.message}`;
+                statusText.textContent = 'Failed to get an answer.';
+                statusText.className = 'status error';
+            } finally {
+                askButton.disabled = false;
+            }
+        });
+
+        questionInput.addEventListener('keypress', event => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                askButton.click();
+            }
+        });
+    </script>
+</body>
+
+</html>

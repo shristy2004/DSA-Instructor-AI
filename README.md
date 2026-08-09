@@ -16,9 +16,15 @@ node proxy.js
 If you want to use a custom API key and port:
 
 ```powershell
-$env:GOOGLE_API_KEY="YOUR_KEY"
+$env:GEMINI_API_KEY="YOUR_KEY"
 $env:PROXY_PORT="5501"
 node proxy.js
+```
+
+If you want a single command in PowerShell, run:
+
+```powershell
+$env:GEMINI_API_KEY="YOUR_KEY"; node proxy.js
 ```
 
 4. Serve the frontend and open it in the browser.
